@@ -89,13 +89,41 @@
     return task;
   }
 
+  /**
+   * Remove a task by id and persist the updated list.
+   * Unknown ids are ignored.
+   *
+   * @param {string} id
+   * @returns {boolean} Whether a task was removed.
+   */
+  function deleteTask(id) {
+    const index = tasks.findIndex((task) => task.id === id);
+    if (index === -1) return false;
+
+    tasks.splice(index, 1);
+    saveTasks();
+    return true;
+  }
+
   function renderTasks() {
     list.replaceChildren();
 
     for (const task of tasks) {
       const item = document.createElement("li");
       item.className = "task-item";
-      item.textContent = task.title;
+
+      const title = document.createElement("span");
+      title.className = "task-title";
+      title.textContent = task.title;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "task-delete";
+      deleteButton.dataset.taskId = task.id;
+      deleteButton.setAttribute("aria-label", `Delete task "${task.title}"`);
+      deleteButton.textContent = "Delete";
+
+      item.append(title, deleteButton);
       list.append(item);
     }
 
@@ -135,6 +163,33 @@
 
   input.addEventListener("input", () => {
     if (!error.hidden) clearError();
+  });
+
+  list.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const button = event.target.closest(".task-delete");
+    if (!button || !list.contains(button)) return;
+
+    const index = tasks.findIndex((task) => task.id === button.dataset.taskId);
+    if (index === -1) return;
+
+    if (!deleteTask(button.dataset.taskId)) return;
+
+    renderTasks();
+
+    if (tasks.length === 0) {
+      input.focus();
+      return;
+    }
+
+    const nextIndex = Math.min(index, tasks.length - 1);
+    const nextButton = list.querySelectorAll(".task-delete")[nextIndex];
+    if (nextButton) {
+      nextButton.focus();
+    } else {
+      input.focus();
+    }
   });
 
   renderTasks();

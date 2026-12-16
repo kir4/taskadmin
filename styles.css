@@ -137,6 +137,35 @@ body {
   border-radius: 50%;
 }
 
+.task-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-delete {
+  flex: none;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid #f1c4c4;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: var(--danger);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.task-delete:hover {
+  border-color: #e5a3a3;
+  background: #fee2e2;
+}
+
+.task-delete:focus-visible {
+  outline: 3px solid rgba(185, 28, 28, 0.3);
+  outline-offset: 2px;
+}
+
 .empty-state {
   margin: 0;
   padding: 1.25rem;

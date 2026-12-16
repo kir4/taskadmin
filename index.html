@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Task Admin</h1>
+      <p class="subtitle">Create and track your tasks.</p>
+    </header>
+
+    <form id="task-form" class="task-form" novalidate>
+      <label for="task-title" class="visually-hidden">Task title</label>
+      <input
+        id="task-title"
+        name="title"
+        type="text"
+        class="task-input"
+        placeholder="Enter a task title"
+        autocomplete="off"
+      >
+      <button type="submit" class="task-submit">Add task</button>
+    </form>
+
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+
+    <section class="task-section" aria-labelledby="task-heading">
+      <h2 id="task-heading" class="visually-hidden">Tasks</h2>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks yet. Add your first task above.</p>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
